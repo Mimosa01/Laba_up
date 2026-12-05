@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как оформить работу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171918; --paper:#e9e9e2; --paper-2:#f4f4ee; --line:#b8bbb3; --acid:#d5ff3f; --muted:#6a706a; --bg:#d5d7d0;
+  --sans:"Inter Tight",Arial,Helvetica,sans-serif; --mono:"JetBrains Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:start center;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.sheet{width:min(100%,880px);background:var(--paper);border:1px solid var(--ink);display:grid;grid-template-columns:1fr 130px;box-shadow:12px 12px 0 var(--ink)}
+.main{padding:clamp(20px,4.5vw,44px);min-width:0}
+.mono{font:400 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.mark{display:inline-block;width:8px;height:8px;background:var(--acid);border:1px solid var(--ink);margin-right:7px}
+.back{text-decoration:underline;text-underline-offset:3px}
+.back:hover{background:var(--acid)}
+
+aside{border-left:1px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:20px 15px;
+  background:linear-gradient(to bottom,transparent 49.5%,var(--ink) 49.5%,var(--ink) 50%,transparent 50%),repeating-linear-gradient(to bottom,transparent 0 19px,var(--line) 20px)}
+.side-label{writing-mode:vertical-rl;transform:rotate(180deg)}
+.index{background:var(--acid);border:1px solid var(--ink);padding:10px 8px;font:700 12px var(--mono);align-self:flex-end}
+
+h1{font-weight:900;font-size:clamp(44px,10vw,92px);line-height:.84;letter-spacing:-.07em;margin:40px 0 22px}
+h1 span{display:block}
+.rule{width:54px;height:6px;background:var(--acid);border:1px solid var(--ink);margin-bottom:22px}
+.lead{max-width:420px;font-size:15px;line-height:1.55;margin:0 0 30px}
+h2{font:900 clamp(26px,5vw,38px)/.95 var(--sans);letter-spacing:-.05em;margin:0 0 6px}
+section.block{margin-top:44px;padding-top:18px;border-top:1px solid var(--ink)}
+.sub{margin:0 0 20px;color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 24px;font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:var(--acid);border:1px solid var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{background:var(--ink);color:var(--acid)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+
+/* download */
+.dl{display:grid;grid-template-columns:84px 1fr auto;align-items:center;border:1px solid var(--ink);background:var(--paper-2)}
+.dl>*{padding:16px}
+.ext{align-self:stretch;display:grid;place-items:center;background:var(--ink);color:var(--acid);font:700 16px var(--mono)}
+.dl b{display:block;font:900 22px var(--sans);letter-spacing:-.04em}
+.dl small{display:block;margin-top:4px;color:var(--muted)}
+
+/* A4 */
+.a4row{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:start}
+.a4{position:relative;aspect-ratio:210/297;background:#fff;border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:grid;place-items:center;text-align:center;padding:12%}
+.a4::before{content:"";position:absolute;inset:7% 5% 7% 10%;border:1px dashed var(--line);pointer-events:none}
+.a4 span{position:relative;max-width:150px;color:var(--muted)}
+.specs{margin:0;border-top:1px solid var(--ink)}
+.specs div{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--line)}
+.specs dt,.specs dd{margin:0;padding:12px 0}
+.specs dt{color:var(--muted)}
+.specs dd{font:700 15px var(--mono)}
+
+/* filename */
+.parts{display:flex;flex-wrap:wrap;gap:0;margin:0 0 16px;font:700 clamp(15px,3.6vw,22px) var(--mono);border:1px solid var(--ink);background:var(--paper-2)}
+.parts span{padding:14px 12px;border-right:1px solid var(--line)}
+.parts span:last-child{border-right:0}
+.parts .hl{background:var(--acid)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:6px 10px;border:1px solid var(--ink);background:var(--paper-2);font:700 13px var(--mono)}
+.note{margin:0 0 16px;padding:12px 14px;background:var(--ink);color:var(--paper)}
+.note b{color:var(--acid)}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:14px;border-top:1px solid var(--ink);color:var(--muted)}
+
+@media(max-width:560px){
+  body{padding:12px}
+  .sheet{grid-template-columns:1fr 40px;box-shadow:7px 7px 0 var(--ink)}
+  aside{padding:14px 7px}
+  .index{padding:8px 4px;font-size:10px;writing-mode:vertical-rl}
+  .topline{font-size:9px}
+  .dl{grid-template-columns:56px 1fr}
+  .dl .btn{grid-column:1/-1;justify-content:center;margin:0 16px 16px;padding:0}
+  .a4row{grid-template-columns:1fr}
+  .a4{width:100%}
+  .specs div{grid-template-columns:110px 1fr}
+  .foot{flex-direction:column}
+}
+
+.sheet{width:min(100%,1120px)}
+.drawing{margin:0 0 18px;overflow-x:auto}
+.drawing svg{display:block;width:100%;min-width:720px;height:auto}
+.pg{fill:#fff;stroke:var(--ink);stroke-width:.4}
+.sh{fill:var(--ink)}
+.tint{fill:var(--acid);opacity:.2;fill-rule:evenodd}
+.ta{fill:none;stroke:var(--muted);stroke-width:.25;stroke-dasharray:1.2 1}
+.tx{font-family:"Times New Roman",Times,serif;fill:#171918}
+.bar{fill:#c4c7bf}
+.dm{stroke:var(--ink);stroke-width:.3}
+.ex{stroke:var(--ink);stroke-width:.18;stroke-dasharray:1 .8}
+.ld{stroke:var(--ink);stroke-width:.2}
+.lb{font:700 3.6px var(--mono);fill:#171918}
+.cb{fill:var(--acid);stroke:var(--ink);stroke-width:.4}
+.ct{font:700 3.6px var(--mono);fill:var(--ink);text-anchor:middle}
+.z{fill:var(--acid);opacity:0;mix-blend-mode:multiply}
+.k{cursor:pointer}
+.k.on .z{opacity:.9}
+.k.on .cb{fill:var(--ink)}
+.k.on .ct{fill:var(--acid)}
+.fig{fill:#dcdfd8;stroke:var(--ink);stroke-width:.3}
+.figt{font:400 3.2px var(--mono);fill:var(--muted);text-anchor:middle}
+.leg{list-style:none;margin:0;padding:0;border:1px solid var(--ink);background:var(--paper-2)}
+.leg li{display:grid;grid-template-columns:48px 1fr;border-top:1px solid var(--line);cursor:pointer}
+.leg li:first-child{border-top:0}
+.leg li>b{display:grid;place-items:center;font:700 14px var(--mono);border-right:1px solid var(--line)}
+.leg li>div{padding:12px 14px}
+.leg strong{display:block;font:900 17px/1.1 var(--sans);letter-spacing:-.03em}
+.leg span{display:block;margin-top:4px;font-size:14px;line-height:1.45}
+.leg li.on{background:var(--acid)}
+.leg li.on>b{background:var(--ink);color:var(--acid)}
+.rules{margin:0;border-top:1px solid var(--ink)}
+.rules div{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--line)}
+.rules dt,.rules dd{margin:0;padding:12px 0}
+.rules dt{color:var(--muted)}
+.rules dd{font-size:14px;line-height:1.5}
+@media(max-width:560px){.rules div{grid-template-columns:1fr}.rules dd{padding-top:0}}
+
+@media(max-width:560px){
+  .drawing{overflow:visible}
+  .drawing svg{min-width:0}
+  .lb{display:none}
+  .cb{r:4.6px}
+  .ct{font-size:6.2px;transform:translateY(.8px)}
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+  <section class="main">
+    <div class="topline mono">
+      <a class="back" href="index.html">← На главную</a>
+      <span><i class="mark"></i>Помощь</span>
+    </div>
+
+    <h1><span>Как</span><span>оформить</span><span>работу</span></h1>
+    <div class="rule"></div>
+    <p class="lead">Скачай готовый шаблон и сверься со скетчами ниже: поля, шрифты и название файла. Так работу примут с первого раза.</p>
+
+    <!-- 1. Шаблон -->
+    <div class="dl">
+      <div class="ext">DOCX</div>
+      <div>
+        <b>Шаблон работы</b>
+        <small class="mono">Титульный лист и оформленная страница</small>
+      </div>
+      <!-- TODO: положить файл рядом и указать его имя в href -->
+      <a class="btn" href="Шаблон.docx" download>Скачать</a>
+    </div>
+
+    <!-- 2. Титульный лист -->
+    <section class="block">
+      <h2>Титульный лист</h2>
+      <p class="sub mono">Лист А4 в масштабе 1:1, размеры в миллиметрах. Наведи на пункт, чтобы подсветить его на листе</p>
+      <div class="drawing"><svg id="svgT" viewBox="-24 -17 262 322" role="img" aria-label="Титульный лист в масштабе 1:1"><defs><marker id="arT" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#171918"/></marker></defs><rect class="sh" x="3" y="3" width="210" height="297"/><rect class="pg" width="210" height="297"/><path class="tint" d="M0 0H210V297H0ZM25 20H194V272H25Z"/><rect class="ta" x="25" y="20" width="169" height="252"/><g class="k" data-k="1"><rect class="z" x="0" y="0" width="25" height="297"/><line class="ex" x1="0" y1="0" x2="0" y2="-7"/><line class="ex" x1="25" y1="20" x2="25" y2="-7"/><line class="dm" x1="0" y1="-5" x2="25" y2="-5" marker-start="url(#arT)" marker-end="url(#arT)"/><text class="lb" x="12.5" y="-6.6" text-anchor="middle">25</text></g><g class="k" data-k="2"><rect class="z" x="194" y="0" width="16" height="297"/><line class="ex" x1="194" y1="20" x2="194" y2="-7"/><line class="ex" x1="210" y1="0" x2="210" y2="-7"/><line class="dm" x1="194" y1="-5" x2="210" y2="-5" marker-start="url(#arT)" marker-end="url(#arT)"/><text class="lb" x="202" y="-6.6" text-anchor="middle">16</text></g><g class="k" data-k="3"><rect class="z" x="0" y="0" width="210" height="20"/><line class="ex" x1="0" y1="0" x2="-8" y2="0"/><line class="ex" x1="25" y1="20" x2="-8" y2="20"/><line class="dm" x1="-6" y1="0" x2="-6" y2="20" marker-start="url(#arT)" marker-end="url(#arT)"/><text class="lb" transform="translate(-7.6 10) rotate(-90)" text-anchor="middle">20</text></g><g class="k" data-k="4"><rect class="z" x="0" y="272" width="210" height="25"/><line class="ex" x1="25" y1="272" x2="-8" y2="272"/><line class="ex" x1="0" y1="297" x2="-8" y2="297"/><line class="dm" x1="-6" y1="272" x2="-6" y2="297" marker-start="url(#arT)" marker-end="url(#arT)"/><text class="lb" transform="translate(-7.6 284.5) rotate(-90)" text-anchor="middle">25</text></g><g class="k" data-k="5"><rect class="z" x="25" y="20.3" width="169" height="17.5"/><line class="ld" x1="194" y1="29" x2="224" y2="29"/><circle class="cb" cx="227" cy="29" r="3"/><text class="ct" x="227" y="30.3">5</text></g><g class="k" data-k="6"><rect class="z" x="25" y="37.8" width="169" height="17.8"/><line class="ld" x1="194" y1="47.7" x2="224" y2="47.7"/><circle class="cb" cx="227" cy="47.7" r="3"/><text class="ct" x="227" y="49.0">6</text></g><g class="k" data-k="7"><rect class="z" x="25" y="55.5" width="169" height="5.8"/><line class="ld" x1="194" y1="57" x2="224" y2="57"/><circle class="cb" cx="227" cy="57" r="3"/><text class="ct" x="227" y="58.3">7</text></g><g class="k" data-k="8"><rect class="z" x="25" y="92.5" width="169" height="9.5"/><line class="ld" x1="194" y1="97" x2="224" y2="97"/><circle class="cb" cx="227" cy="97" r="3"/><text class="ct" x="227" y="98.3">8</text></g><g class="k" data-k="9"><rect class="z" x="25" y="102.8" width="169" height="7"/><line class="ld" x1="194" y1="105" x2="224" y2="105"/><circle class="cb" cx="227" cy="105" r="3"/><text class="ct" x="227" y="106.3">9</text></g><g class="k" data-k="10"><rect class="z" x="25" y="120" width="169" height="13.5"/><line class="ld" x1="194" y1="128" x2="224" y2="128"/><circle class="cb" cx="227" cy="128" r="3"/><text class="ct" x="227" y="129.3">10</text></g><g class="k" data-k="11"><rect class="z" x="115" y="155" width="79" height="69"/><line class="ex" x1="25" y1="150" x2="25" y2="156"/><line class="ex" x1="115" y1="150" x2="115" y2="156"/><line class="dm" x1="25" y1="150" x2="115" y2="150" marker-start="url(#arT)" marker-end="url(#arT)"/><text class="lb" x="70" y="148.4" text-anchor="middle">90</text><line class="ld" x1="194" y1="190" x2="224" y2="190"/><circle class="cb" cx="227" cy="190" r="3"/><text class="ct" x="227" y="191.3">11</text></g><g class="k" data-k="12"><rect class="z" x="90" y="259" width="40" height="13.5"/><line class="ld" x1="194" y1="266" x2="224" y2="266"/><circle class="cb" cx="227" cy="266" r="3"/><text class="ct" x="227" y="267.3">12</text></g><text class="tx" x="109.5" y="24.9" font-size="4.94" text-anchor="middle">автономная некоммерческая образовательная организация</text><text class="tx" x="109.5" y="30.6" font-size="4.94" text-anchor="middle">высшего образования</text><text class="tx" x="109.5" y="36.3" font-size="4.94" text-anchor="middle">Центросоюза Российской Федерации</text><text class="tx" x="109.5" y="42" font-size="4.94" text-anchor="middle" font-weight="700">СИБИРСКИЙ УНИВЕРСИТЕТ</text><text class="tx" x="109.5" y="47.7" font-size="4.94" text-anchor="middle" font-weight="700">ПОТРЕБИТЕЛЬСКОЙ КООПЕРАЦИИ</text><text class="tx" x="109.5" y="53.4" font-size="4.94" text-anchor="middle" font-weight="700">ЗАБАЙКАЛЬСКИЙ ИНСТИТУТ ПРЕДПРИНИМАТЕЛЬСТВА</text><text class="tx" x="109.5" y="59.1" font-size="4.94" text-anchor="middle" font-weight="700">кафедра экономики, бухгалтерского учёта и информатики</text><text class="tx" x="109.5" y="100" font-size="6.35" text-anchor="middle" font-weight="700">ОТЧЁТ</text><text class="tx" x="109.5" y="107.5" font-size="6.35" text-anchor="middle">по лабораторным работам</text><text class="tx" x="109.5" y="125" font-size="5.644444444444444" text-anchor="middle">дисциплина: информационные технологии</text><text class="tx" x="109.5" y="131.5" font-size="5.644444444444444" text-anchor="middle">вариант 12</text><text class="tx" x="115" y="160" font-size="4.94" text-anchor="start">Выполнил:</text><text class="tx" x="115" y="165.7" font-size="4.94" text-anchor="start">обучающийся группы ______</text><text class="tx" x="115" y="171.4" font-size="4.94" text-anchor="start">_________________________</text><text class="tx" x="115" y="177.1" font-size="4.94" text-anchor="start">шифр ____________________</text><text class="tx" x="115" y="188" font-size="4.94" text-anchor="start">Руководитель</text><text class="tx" x="115" y="193.7" font-size="4.94" text-anchor="start">__________________________</text><text class="tx" x="115" y="215" font-size="4.94" text-anchor="start">Дата защиты_______________</text><text class="tx" x="115" y="220.7" font-size="4.94" text-anchor="start">Оценка после защиты_______</text><text class="tx" x="109.5" y="264.8" font-size="4.94" text-anchor="middle">Чита</text><text class="tx" x="109.5" y="270.5" font-size="4.94" text-anchor="middle">202_</text></svg></div>
+      <p class="note mono"><b>По образцу.</b> Расстояния между блоками взяты с образца, в требованиях они не заданы.</p>
+      <ol class="leg" data-svg="svgT"><li data-k="5" tabindex="0"><b>5</b><div><strong>Шапка</strong><span>«автономная некоммерческая образовательная организация высшего образования Центросоюза Российской Федерации». 14 пт, по центру, обычное, строчными.</span></div></li><li data-k="6" tabindex="0"><b>6</b><div><strong>Университет и институт</strong><span>СИБИРСКИЙ УНИВЕРСИТЕТ ПОТРЕБИТЕЛЬСКОЙ КООПЕРАЦИИ, ЗАБАЙКАЛЬСКИЙ ИНСТИТУТ ПРЕДПРИНИМАТЕЛЬСТВА. 14 пт, по центру, полужирный, прописными.</span></div></li><li data-k="7" tabindex="0"><b>7</b><div><strong>Кафедра</strong><span>«кафедра экономики, бухгалтерского учёта и информатики». 14 пт, по центру, полужирный (по образцу).</span></div></li><li data-k="8" tabindex="0"><b>8</b><div><strong>Название документа</strong><span>«ОТЧЁТ». 18 пт, по центру, полужирный, прописными.</span></div></li><li data-k="9" tabindex="0"><b>9</b><div><strong>Вид работ</strong><span>«по лабораторным работам». 18 пт, по центру.</span></div></li><li data-k="10" tabindex="0"><b>10</b><div><strong>Дисциплина и вариант</strong><span>«дисциплина: информационные технологии» и «вариант 12». 16 пт, по центру.</span></div></li><li data-k="11" tabindex="0"><b>11</b><div><strong>Исполнитель и проверка</strong><span>Выполнил, группа, шифр, руководитель, дата защиты, оценка. 14 пт, по левому краю, отступ слева 9 см.</span></div></li><li data-k="12" tabindex="0"><b>12</b><div><strong>Город и год</strong><span>«Чита» и «202_» на последней строке страницы. 14 пт, по центру.</span></div></li></ol>
+    </section>
+
+    <!-- 3. Обычный лист -->
+    <section class="block">
+      <h2>Обычный лист</h2>
+      <p class="sub mono">Лист А4 в масштабе 1:1, размеры в миллиметрах. Наведи на пункт, чтобы подсветить его на листе</p>
+      <div class="drawing"><svg id="svgR" viewBox="-24 -17 262 322" role="img" aria-label="Обычный лист в масштабе 1:1"><defs><marker id="arR" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#171918"/></marker></defs><rect class="sh" x="3" y="3" width="210" height="297"/><rect class="pg" width="210" height="297"/><path class="tint" d="M0 0H210V297H0ZM25 20H194V272H25Z"/><rect class="ta" x="25" y="20" width="169" height="252"/><g class="k" data-k="1"><rect class="z" x="0" y="0" width="25" height="297"/><line class="ex" x1="0" y1="0" x2="0" y2="-7"/><line class="ex" x1="25" y1="20" x2="25" y2="-7"/><line class="dm" x1="0" y1="-5" x2="25" y2="-5" marker-start="url(#arR)" marker-end="url(#arR)"/><text class="lb" x="12.5" y="-6.6" text-anchor="middle">25</text><circle class="cb" cx="12.5" cy="-13" r="3"/><text class="ct" x="12.5" y="-11.7">1</text></g><g class="k" data-k="2"><rect class="z" x="194" y="0" width="16" height="297"/><line class="ex" x1="194" y1="20" x2="194" y2="-7"/><line class="ex" x1="210" y1="0" x2="210" y2="-7"/><line class="dm" x1="194" y1="-5" x2="210" y2="-5" marker-start="url(#arR)" marker-end="url(#arR)"/><text class="lb" x="202" y="-6.6" text-anchor="middle">16</text><circle class="cb" cx="202" cy="-13" r="3"/><text class="ct" x="202" y="-11.7">2</text></g><g class="k" data-k="3"><rect class="z" x="0" y="0" width="210" height="20"/><line class="ex" x1="0" y1="0" x2="-8" y2="0"/><line class="ex" x1="25" y1="20" x2="-8" y2="20"/><line class="dm" x1="-6" y1="0" x2="-6" y2="20" marker-start="url(#arR)" marker-end="url(#arR)"/><text class="lb" transform="translate(-7.6 10) rotate(-90)" text-anchor="middle">20</text><circle class="cb" cx="-17" cy="10" r="3"/><text class="ct" x="-17" y="11.3">3</text></g><g class="k" data-k="4"><rect class="z" x="0" y="272" width="210" height="25"/><line class="ex" x1="25" y1="272" x2="-8" y2="272"/><line class="ex" x1="0" y1="297" x2="-8" y2="297"/><line class="dm" x1="-6" y1="272" x2="-6" y2="297" marker-start="url(#arR)" marker-end="url(#arR)"/><text class="lb" transform="translate(-7.6 284.5) rotate(-90)" text-anchor="middle">25</text><circle class="cb" cx="-17" cy="284.5" r="3"/><text class="ct" x="-17" y="285.8">4</text></g><g class="k" data-k="5"><rect class="z" x="100" y="9.5" width="19" height="10.5"/><line class="ex" x1="119" y1="12.5" x2="218" y2="12.5"/><line class="ex" x1="210" y1="0" x2="218" y2="0"/><line class="dm" x1="216" y1="0" x2="216" y2="12.5" marker-start="url(#arR)" marker-end="url(#arR)"/><text class="lb" transform="translate(217.8 6.25) rotate(90)" text-anchor="middle">12,5</text><circle class="cb" cx="227" cy="6.25" r="3"/><text class="ct" x="227" y="7.55">5</text></g><g class="k" data-k="6"><rect class="z" x="25" y="20.3" width="169" height="12.8"/><line class="ld" x1="194" y1="27.5" x2="224" y2="27.5"/><circle class="cb" cx="227" cy="27.5" r="3"/><text class="ct" x="227" y="28.8">6</text></g><g class="k" data-k="7"><rect class="z" x="25" y="67.5" width="12.5" height="5.8"/><line class="ex" x1="25" y1="64.8" x2="25" y2="70"/><line class="ex" x1="37.5" y1="64.8" x2="37.5" y2="70"/><line class="dm" x1="25" y1="64.8" x2="37.5" y2="64.8" marker-start="url(#arR)" marker-end="url(#arR)"/><text class="lb" x="31.25" y="63.2" text-anchor="middle">12,5</text><line class="ld" x1="194" y1="64.8" x2="224" y2="64.8"/><circle class="cb" cx="227" cy="64.8" r="3"/><text class="ct" x="227" y="66.1">7</text></g><g class="k" data-k="8"><rect class="z" x="25" y="68.5" width="169" height="31.5"/><line class="ex" x1="194" y1="72" x2="202" y2="72"/><line class="ex" x1="194" y1="80.5" x2="202" y2="80.5"/><line class="dm" x1="199" y1="72" x2="199" y2="80.5" marker-start="url(#arR)" marker-end="url(#arR)"/><text class="lb" x="200.8" y="77.3" text-anchor="start">≈8,5</text><line class="ld" x1="194" y1="90" x2="224" y2="90"/><circle class="cb" cx="227" cy="90" r="3"/><text class="ct" x="227" y="91.3">8</text></g><g class="k" data-k="9"><rect class="z" x="54" y="104" width="111" height="62"/><line class="ld" x1="164.5" y1="131" x2="224" y2="131"/><circle class="cb" cx="227" cy="131" r="3"/><text class="ct" x="227" y="132.3">9</text></g><g class="k" data-k="10"><rect class="z" x="25" y="205" width="169" height="25"/><line class="ld" x1="194" y1="211" x2="224" y2="211"/><circle class="cb" cx="227" cy="211" r="3"/><text class="ct" x="227" y="212.3">10</text></g><text class="tx" x="109.5" y="16.5" font-size="4.94" text-anchor="middle">2</text><text class="tx" x="109.5" y="24.9" font-size="4.94" text-anchor="middle" font-weight="700">ЛАБОРАТОРНАЯ РАБОТА №1</text><text class="tx" x="109.5" y="30.6" font-size="4.94" text-anchor="middle" font-weight="700">РАБОТА С КОМАНДНОЙ ОБОЛОЧКОЙ WINDOWS</text><text class="tx" x="37.5" y="47" font-size="4.94" text-anchor="start" font-weight="700">Цель:</text><rect class="bar" x="51" y="43.7" width="143" height="2.2"/><rect class="bar" x="25" y="52.2" width="125" height="2.2"/><rect class="bar" x="37.5" y="68.7" width="156.5" height="2.2"/><rect class="bar" x="25" y="77.2" width="169" height="2.2"/><rect class="bar" x="25" y="85.7" width="169" height="2.2"/><rect class="bar" x="25" y="94.2" width="95" height="2.2"/><rect class="fig" x="54.5" y="106" width="110" height="50"/><text class="figt" x="109.5" y="131.8">рисунок или скриншот</text><text class="tx" x="109.5" y="163.4" font-size="4.23" text-anchor="middle">Рис. 1.1. Окно программы</text><rect class="bar" x="37.5" y="174.2" width="156.5" height="2.2"/><rect class="bar" x="25" y="182.7" width="169" height="2.2"/><rect class="bar" x="25" y="191.2" width="85" height="2.2"/><text class="tx" x="37.5" y="211" font-size="4.94" text-anchor="start" font-weight="700">Вывод:</text><rect class="bar" x="37.5" y="216.2" width="156.5" height="2.2"/><rect class="bar" x="25" y="224.7" width="105" height="2.2"/></svg></div>
+      <ol class="leg" data-svg="svgR"><li data-k="1" tabindex="0"><b>1</b><div><strong>Левое поле</strong><span>25 мм.</span></div></li><li data-k="2" tabindex="0"><b>2</b><div><strong>Правое поле</strong><span>16 мм.</span></div></li><li data-k="3" tabindex="0"><b>3</b><div><strong>Верхнее поле</strong><span>20 мм.</span></div></li><li data-k="4" tabindex="0"><b>4</b><div><strong>Нижнее поле</strong><span>25 мм. Для альбомной ориентации: слева 25, справа 16, сверху 25, снизу 20.</span></div></li><li data-k="5" tabindex="0"><b>5</b><div><strong>Номер страницы</strong><span>Вверху по центру, Times New Roman 14 пт, без знака «№». Расстояние до колонтитула 1,25 см. Нумерация сквозная, с титульного листа; на самом титульном номер не ставится.</span></div></li><li data-k="6" tabindex="0"><b>6</b><div><strong>Заголовок работы</strong><span>Первая строка страницы: «ЛАБОРАТОРНАЯ РАБОТА №…», со следующей строки название работы. По центру, без абзацного отступа, без точки в конце. В образце полужирный и прописными. Каждый отчёт с новой страницы.</span></div></li><li data-k="7" tabindex="0"><b>7</b><div><strong>Абзацный отступ</strong><span>Первая строка отступает на 1,25 см (12,5 мм). Отступы до и после абзаца равны 0.</span></div></li><li data-k="8" tabindex="0"><b>8</b><div><strong>Шрифт и интервал</strong><span>Times New Roman, 14 пт, начертание обычное. Межстрочный интервал 1,5 (около 8,5 мм между строками). Выравнивание по ширине, переносы автоматические. Кавычки «ёлочки».</span></div></li><li data-k="9" tabindex="0"><b>9</b><div><strong>Рисунок</strong><span>По центру листа. Подпись под рисунком по центру, 12 пт: «Рис. 1.1. Название».</span></div></li><li data-k="10" tabindex="0"><b>10</b><div><strong>Структура отчёта</strong><span>После названия идёт «Цель:», затем содержание по заданию (результаты, ответы на вопросы, скриншоты). Заканчивается выводом: «Вывод:».</span></div></li></ol>
+    </section>
+
+    <!-- 3b. Остальные элементы -->
+    <section class="block">
+      <h2>Таблицы, формулы, списки</h2>
+      <p class="sub mono">Правила для остальных элементов отчёта</p>
+      <dl class="rules"><div><dt class="mono">Таблица</dt><dd>По центру листа. Сверху справа «Таблица 1.1», под ним по центру название: с прописной буквы, без точки и переносов, интервал 1, можно полужирным. Текст в таблице 12 пт, интервал 1. Продолжение: «Продолжение табл. 1.1», в конце «Окончание табл. 1.1».</dd></div><div><dt class="mono">Формула</dt><dd>Отдельной строкой по центру. Одна формула не нумеруется, несколько нумеруются справа в скобках: (1).</dd></div><div><dt class="mono">Маркированный список</dt><dd>Перед списком двоеточие. Маркер: среднее тире «–». Отступ 1,25 см, выступ первой строки 0,63 см. Пункты со строчной буквы, заканчиваются «;», последний заканчивается «.».</dd></div><div><dt class="mono">Нумерованный список</dt><dd>Арабские цифры с точкой. Отступ 1,25 см, выступ 0,63 см. Каждый пункт с заглавной буквы и заканчивается точкой. С буквами («а», «b», «c») оформляется так же.</dd></div><div><dt class="mono">Подзаголовки</dt><dd>Для больших работ. Уровень 1: прописными с новой страницы, после него две пустые строки. Уровень 2 («1.1. Название»): две пустые строки до и после. Уровень 3 («1.1.1. Название»): по одной пустой строке до и после. Все по центру, интервал 1, без точки в конце.</dd></div></dl>
+    </section>
+
+    <!-- 4. Имя файла -->
+    <section class="block">
+      <h2>Имя файла</h2>
+      <p class="sub mono">Сервер принимает только файлы с нужным началом имени и расширением</p>
+      <p class="note mono"><b>Формат уточняется.</b> Пример ниже временный.</p>
+      <div class="parts" aria-label="Пример имени файла">
+        <span class="hl">префикс</span><span>_</span><span>шифр</span><span>_</span><span>номер</span><span class="hl">.pdf</span>
+      </div>
+      <p class="sub mono" style="margin-bottom:10px">Допустимые префиксы</p>
+      <ul class="chips">
+        <li>osnarch</li><li>ustrfunc</li><li>tsi</li><li>araps</li><li>seti</li><li>arch</li><li>test</li><li>ib</li><li>trpo</li><li>uabd</li><li>opbd</li>
+      </ul>
+      <p class="sub mono" style="margin-top:16px">Допустимые расширения: .pdf, .circ</p>
+    </section>
+
+    <div class="foot mono"><a href="index.html">← Вернуться к долгам</a><span>Лабораторные работы</span></div>
+  </section>
+
+  <aside>
+    <div class="side-label mono">Оформление работ</div>
+    <div class="index">A4</div>
+  </aside>
+</main>
+
+<script>
+(function(){
+var hov=matchMedia('(hover:hover)').matches;
+document.querySelectorAll('.leg').forEach(function(l){
+  var sv=document.getElementById(l.dataset.svg);
+  function set(k,on){
+    sv.querySelectorAll('.k[data-k="'+k+'"]').forEach(function(g){g.classList.toggle('on',on)});
+    l.querySelectorAll('li[data-k="'+k+'"]').forEach(function(li){li.classList.toggle('on',on)});
+  }
+  function clear(){sv.querySelectorAll('.k.on').forEach(function(g){g.classList.remove('on')});l.querySelectorAll('li.on').forEach(function(li){li.classList.remove('on')})}
+  function bind(el){
+    var k=el.dataset.k;
+    if(hov){el.addEventListener('mouseenter',function(){set(k,true)});el.addEventListener('mouseleave',function(){set(k,false)});}
+    else{el.addEventListener('click',function(){var on=!el.classList.contains('on');clear();set(k,on)});}
+    el.addEventListener('focus',function(){set(k,true)});el.addEventListener('blur',function(){set(k,false)});
+  }
+  l.querySelectorAll('li').forEach(bind);
+  sv.querySelectorAll('.k').forEach(bind);
+});
+})();
+</script>
+</body>
+</html>
