@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сдача лабораторных</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171918; --paper:#e9e9e2; --paper-2:#f4f4ee; --line:#b8bbb3; --acid:#d5ff3f; --muted:#6a706a; --bg:#d5d7d0;
+  --sans:"Inter Tight",Arial,Helvetica,sans-serif; --mono:"JetBrains Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:start center;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* sheet */
+.sheet{width:min(100%,880px);background:var(--paper);border:1px solid var(--ink);display:grid;grid-template-columns:1fr 130px;box-shadow:12px 12px 0 var(--ink)}
+.main{padding:clamp(20px,4.5vw,44px);min-width:0}
+.mono{font:400 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.topline a,.topline button{color:inherit}
+.mark{display:inline-block;width:8px;height:8px;background:var(--acid);border:1px solid var(--ink);margin-right:7px}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{background:var(--acid)}
+
+/* aside */
+aside{border-left:1px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:20px 15px;
+  background:linear-gradient(to bottom,transparent 49.5%,var(--ink) 49.5%,var(--ink) 50%,transparent 50%),repeating-linear-gradient(to bottom,transparent 0 19px,var(--line) 20px)}
+.side-label{writing-mode:vertical-rl;transform:rotate(180deg)}
+.index{background:var(--acid);border:1px solid var(--ink);padding:10px 8px;font:700 12px var(--mono);align-self:flex-end}
+
+/* hero */
+h1{font-weight:900;font-size:clamp(52px,12vw,102px);line-height:.82;letter-spacing:-.07em;margin:40px 0 22px}
+h1 span{display:block}
+.rule{width:54px;height:6px;background:var(--acid);border:1px solid var(--ink);margin-bottom:22px}
+.lead{max-width:400px;font-size:15px;line-height:1.55;margin:0 0 30px}
+
+/* form */
+label.cap{display:block;margin-bottom:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.field{flex:1 1 260px;min-width:0;height:54px;padding:0 16px;font:700 17px var(--mono);letter-spacing:.04em;background:var(--paper-2);border:1px solid var(--ink);border-radius:0}
+.field::placeholder{color:var(--line);font-weight:400}
+.field:focus{background:var(--acid);outline:0;box-shadow:4px 4px 0 var(--ink)}
+.btn{height:54px;padding:0 24px;font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--acid);border:1px solid var(--ink);border-radius:0;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:none}
+.btn:hover{background:var(--ink);color:var(--acid)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.small{height:40px;padding:0 16px;font-size:11px}
+.hint{margin:10px 0 0;color:var(--muted)}
+.err{margin-top:14px;padding:12px 14px;background:var(--ink);color:var(--paper)}
+.err b{color:var(--acid)}
+
+/* cells */
+.cells{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.cell{padding:14px 12px 16px 0;border-right:1px solid var(--line)}
+.cell+.cell{padding-left:14px}
+.cell:last-child{border-right:0}
+.cell b{display:block;font:700 28px var(--mono);letter-spacing:-.08em}
+.cell p{margin:8px 0 0;font-size:13.5px;line-height:1.4}
+.cell small{display:block;margin-top:5px;font:400 10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;color:var(--muted)}
+.foot a{color:var(--ink)}
+
+/* state B */
+.stats{margin-top:28px}
+.stats .cell b{font-size:34px}
+h2{font:900 clamp(26px,5vw,38px)/.95 var(--sans);letter-spacing:-.05em;margin:36px 0 14px}
+.debts{list-style:none;margin:0;padding:0;border:1px solid var(--ink);background:var(--paper-2)}
+.debt+.debt{border-top:1px solid var(--line)}
+.debt-head{display:grid;grid-template-columns:56px 1fr 44px;align-items:stretch;width:100%;padding:0;text-align:left;background:none;border:0;border-radius:0;cursor:pointer}
+.debt-head>*{padding:14px 12px;display:flex;align-items:center}
+.num{font:700 15px var(--mono);border-right:1px solid var(--line);justify-content:center}
+.ttl{font-weight:500;font-size:16px;line-height:1.3}
+.chev{justify-content:center;font:700 18px var(--mono)}
+.debt-head:hover{background:var(--acid)}
+.debt.open .debt-head{background:var(--ink);color:var(--paper)}
+.debt.open .num{color:var(--acid);border-color:#444}
+.debt-body{display:none;padding:16px 16px 18px 68px;border-top:1px solid var(--ink)}
+.debt.open .debt-body{display:block}
+.ph{margin:0 0 14px;padding:12px;border:1px dashed var(--muted);color:var(--muted);font-size:14px;line-height:1.5}
+
+/* upload */
+.drop{display:grid;place-items:center;gap:6px;min-height:150px;padding:20px;text-align:center;border:1px dashed var(--ink);background:var(--paper-2);cursor:pointer}
+.drop:hover{background:var(--acid)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop b{font:900 22px var(--sans);letter-spacing:-.04em}
+.fname{display:flex;justify-content:space-between;gap:12px;margin:12px 0 18px;padding:10px 12px;border:1px solid var(--ink);background:var(--paper-2);color:var(--muted)}
+.fname span:first-child{overflow-wrap:anywhere}
+
+.demo{position:fixed;left:12px;bottom:12px;display:flex;gap:6px;z-index:5}
+.demo button{padding:8px 10px;font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--paper);border:1px solid var(--ink);cursor:pointer}
+.demo button.on{background:var(--acid)}
+
+.empty{padding:40px 20px;text-align:center;border:1px solid var(--ink);background:var(--acid)}
+.empty b{display:block;font:900 clamp(80px,20vw,160px)/.8 var(--sans);letter-spacing:-.08em}
+.empty p{margin:14px 0 0;font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+
+.msg{margin-top:14px;padding:12px 14px;background:var(--ink);color:var(--paper)}
+.msg b{color:var(--acid)}
+.msg.ok{background:var(--acid);color:var(--ink);border:1px solid var(--ink)}
+.msg.ok b{color:var(--ink)}
+.drop.over{background:var(--acid)}
+#fnameState.bad{background:var(--ink);color:var(--acid);padding:0 6px}
+
+@media(max-width:560px){
+  body{padding:12px 12px 64px}
+  .sheet{grid-template-columns:1fr 40px;box-shadow:7px 7px 0 var(--ink)}
+  aside{padding:14px 7px}
+  .index{padding:8px 4px;font-size:10px;writing-mode:vertical-rl}
+  .topline{font-size:9px}
+  .cells:not(.stats){grid-template-columns:1fr}
+  .cells:not(.stats) .cell{border-right:0;border-bottom:1px solid var(--line);padding-left:0}
+  .cells:not(.stats) .cell:last-child{border-bottom:0}
+  .stats .cell b{font-size:24px}
+  .btn{width:100%}
+  .debt-head{grid-template-columns:44px 1fr 36px}
+  .debt-body{padding-left:16px}
+  .foot{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+  <section class="main">
+    <div class="topline mono">
+      <span><i class="mark"></i><span id="who">Сдача лабораторных</span></span>
+      <span><button class="link mono" id="change" hidden>Сменить шифр</button> <a href="help.html" id="helpTop">Помощь</a></span>
+    </div>
+
+    <!-- СОСТОЯНИЕ A: ввод шифра -->
+    <div id="stateA">
+      <h1><span>Сдача</span><span>лабораторных</span></h1>
+      <div class="rule"></div>
+      <p class="lead">Здесь видно, какие лабораторные ещё не сданы, и отсюда их можно отправить преподавателю.</p>
+
+      <form id="cipherForm" autocomplete="off">
+        <label class="cap mono" for="cipher">Шифр из зачётки</label>
+        <div class="row">
+          <input class="field" id="cipher" name="cipher" placeholder="ААА-А-00-00-000" required>
+          <button class="btn" type="submit">Узнать долги →</button>
+        </div>
+        <p class="hint mono">Пишется кириллицей, как в зачётке</p>
+        <div class="err mono" id="error" hidden></div>
+      </form>
+
+      <div class="cells">
+        <div class="cell"><b>01</b><p>Введи шифр из зачётки.</p><small>Регистрация не нужна</small></div>
+        <div class="cell"><b>02</b><p>Посмотри список несданных лабораторных.</p><small>Обновляется с сервера</small></div>
+        <div class="cell"><b>03</b><p>Выбери лабу и отправь готовый файл.</p><small>.pdf или .circ</small></div>
+      </div>
+      <div class="foot mono"><span>Не знаешь, как оформить? <a href="help.html">Открыть помощь</a></span><span>Шаблон .docx внутри</span></div>
+    </div>
+
+    <!-- СОСТОЯНИЕ B: долги и отправка -->
+    <div id="stateB" hidden>
+      <div class="cells stats">
+        <div class="cell"><b id="cDebts">00</b><small>Долгов</small></div>
+        <div class="cell"><b id="cSel">—</b><small>Выбрана лаба</small></div>
+        <div class="cell"><b id="cCipher" style="font-size:15px;letter-spacing:0;padding-top:12px"></b><small>Шифр</small></div>
+      </div>
+
+      <h2>Долги</h2>
+      <ul class="debts" id="debts"></ul>
+      <div class="empty" id="empty" hidden>
+        <b>00</b>
+        <p>Долгов нет. Всё сдано.</p>
+      </div>
+
+      <h2 id="send">Отправка</h2>
+      <form id="uploadForm">
+        <label class="drop" for="fileToUpload">
+          <input type="file" id="fileToUpload" name="fileToUpload" accept=".pdf,.circ">
+          <b>Перетащи файл сюда</b>
+          <span class="mono">или нажми, чтобы выбрать · .pdf / .circ</span>
+        </label>
+        <div class="fname mono"><span id="fnameText">Имя файла: будет подставлено автоматически</span><span id="fnameState">—</span></div>
+        <button class="btn" type="submit">Отправить работу →</button>
+        <div class="msg mono" id="sendMsg" hidden></div>
+      </form>
+      <div class="foot mono"><span>Не знаешь, как оформить? <a href="help.html">Открыть помощь</a></span></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="side-label mono">Лабораторные работы</div>
+    <div class="index" id="index">№ 00</div>
+  </aside>
+</main>
+
+<!-- временная панель для просмотра состояний, на готовом сайте удалим -->
+<div class="demo" id="demo">
+  <button data-s="A" class="on">Состояние A</button>
+  <button data-s="B">Состояние B</button>
+</div>
+
+<script>
+/* Демо-данные из JSON. Позже заменим на запрос к API. */
+const DEMO = ["Изучение редактора VBA","Системы исчисления. Перевод В десятичную систему.","Системы исчисления. Перевод ИЗ десятичной системы.","Кодирование символов.","Кодирование графики.","Логические функции. XOR.","MBR запись жесткого диска.","Logisim - устройство программы.","Logisim.Создание сумматора.","Logisim. Создание вычитатора.","Logisim. Схема светофор.","Logisim. Таймер."];
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const API = "http://nick2zip.ydns.eu:8888/api/dolgi/";
+
+function show(s){
+  $("stateA").hidden = s !== "A";
+  $("stateB").hidden = s !== "B";
+  $("change").hidden = s !== "B";
+  $("who").textContent = s === "B" ? $("cipher").value || "ИСП-О-02-25-028" : "Сдача лабораторных";
+  document.querySelectorAll("#demo button").forEach(b => b.classList.toggle("on", b.dataset.s === s));
+  if(s === "A"){ select(null); setFile(null); }
+}
+
+function select(n){
+  $("index").textContent = "№ " + (n ? pad(n) : "00");
+  $("cSel").textContent = n ? pad(n) : "—";
+}
+
+function renderDebts(list, cipher){
+  const ul = $("debts"); ul.innerHTML = "";
+  list.forEach(d => {
+    const li = document.createElement("li");
+    li.className = "debt";
+    li.innerHTML =
+      '<button class="debt-head" type="button" aria-expanded="false"><span class="num"></span><span class="ttl"></span><span class="chev">+</span></button>' +
+      '<div class="debt-body"><p class="ph">Здесь будет описание задания.</p><button class="btn small" type="button"></button></div>';
+    li.querySelector(".num").textContent = pad(d.n);
+    li.querySelector(".ttl").textContent = d.name;
+    const b = li.querySelector(".btn");
+    b.dataset.n = d.n; b.textContent = "Сдать эту работу →";
+    ul.append(li);
+  });
+  $("cDebts").textContent = pad(list.length);
+  $("cCipher").textContent = cipher;
+}
+
+function showError(title, text){
+  const e = $("error"); e.hidden = false; e.textContent = "";
+  const b = document.createElement("b"); b.textContent = title + " ";
+  e.append(b, text);
+}
+
+async function loadDebts(cipher){
+  const btn = $("cipherForm").querySelector(".btn");
+  $("error").hidden = true;
+  btn.disabled = true; btn.textContent = "Ищу…";
+  try{
+    console.log(API + cipher)
+    const r = await fetch(API + cipher); // encodeURIComponent(cipher)
+    if(r.status === 404){ showError("Шифр не найден.", "Проверь, как он написан в зачётке."); return; }
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const data = await r.json();
+    const list = Object.values(data.dolgi || {})
+      .map(d => ({ n: d.numberlabs, name: d.name }))
+      .sort((a, b) => a.n - b.n);
+    renderDebts(list, data.shifr || cipher);
+    const none = list.length === 0;
+    $("empty").hidden = !none;
+    $("debts").hidden = none;
+    $("send").hidden = $("uploadForm").hidden = none;
+    show("B");
+  }catch(err){
+    console.error(err);
+    showError("Нет связи с сервером.", "Проверь интернет и попробуй ещё раз.");
+  }finally{
+    btn.disabled = false; btn.textContent = "Узнать долги →";
+  }
+}
+
+$("debts").addEventListener("click", e => {
+  const send = e.target.closest("[data-n]");
+  if(send){ select(+send.dataset.n); $("send").scrollIntoView({behavior:"smooth"}); return; }
+  const head = e.target.closest(".debt-head");
+  if(!head) return;
+  const li = head.parentElement, open = !li.classList.contains("open");
+  li.classList.toggle("open", open);
+  head.setAttribute("aria-expanded", open);
+  head.querySelector(".chev").textContent = open ? "−" : "+";
+  if(open) select(+head.querySelector(".num").textContent);
+});
+
+$("cipherForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const c = $("cipher").value.trim();
+  if(c) loadDebts(c);
+});
+$("change").addEventListener("click", () => show("A"));
+const UPLOAD = "http://nick2zip.ydns.eu:8888/upload.php";
+const EXT = [".pdf", ".circ"];
+const PREFIX = ["osnarch","ustrfunc","tsi","araps","seti","arch","test","ib","trpo","uabd","opbd"];
+let picked = null;
+
+/* Единственное место, где формируется имя отправляемого файла.
+   Когда узнаем формат имени, поменяем только эту функцию. */
+function makeName(f){ return f.name; }
+
+function checkFile(f){
+  const n = f.name.toLowerCase();
+  if(!EXT.some(e => n.endsWith(e))) return "нужен файл .pdf или .circ";
+  if(!PREFIX.some(p => n.startsWith(p))) return "имя должно начинаться с: " + PREFIX.join(", ");
+  return null;
+}
+
+function say(title, text, ok){
+  const m = $("sendMsg");
+  m.hidden = false; m.className = "msg mono" + (ok ? " ok" : ""); m.textContent = "";
+  const b = document.createElement("b"); b.textContent = title + " ";
+  m.append(b, text);
+}
+
+function setFile(f){
+  const t = $("fnameText"), s = $("fnameState");
+  $("sendMsg").hidden = true;
+  picked = null;
+  s.classList.remove("bad");
+  if(!f){ t.textContent = "Имя файла: будет подставлено автоматически"; s.textContent = "—"; return; }
+  const err = checkFile(f);
+  t.textContent = "Файл: " + f.name;
+  if(err){ s.textContent = "✗"; s.classList.add("bad"); say("Файл не подходит.", err); return; }
+  picked = f; s.textContent = "✓ проверено";
+}
+
+$("fileToUpload").addEventListener("change", e => setFile(e.target.files[0]));
+
+const drop = document.querySelector(".drop");
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if(f) setFile(f); });
+
+$("uploadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if(!picked){ say("Файл не выбран.", "Выбери .pdf или .circ с правильным началом имени."); return; }
+  const btn = e.target.querySelector(".btn");
+  const fd = new FormData();
+  fd.append("fileToUpload", picked, makeName(picked));
+  fd.append("submit", "ОТПРАВИТЬ");
+  btn.disabled = true; btn.textContent = "Отправляю…";
+  try{
+    const r = await fetch(UPLOAD, { method: "POST", body: fd });
+    console.log("upload.php:", r.status, await r.text());
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const name = makeName(picked);
+    $("fileToUpload").value = ""; setFile(null);
+    say("Сдано.", "Файл отправлен: " + name, true);
+  }catch(err){
+    console.error(err);
+    say("Не отправилось.", "Проверь интернет и попробуй ещё раз.");
+  }finally{
+    btn.disabled = false; btn.textContent = "Отправить работу →";
+  }
+});
+</script>
+</body>
+</html>
