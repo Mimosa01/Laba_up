@@ -1,32 +1,20 @@
 const TEACHER = (process.env.TEACHER_URL || "http://nick2zip.ydns.eu:8888").replace(/\/$/, "");
 
 // Поля, в которых может лежать текст замечания (подберём точно, когда увидим настоящий ответ)
-const TEXT_KEYS = ["text", "comment", "remark", "zamechanie", "message", "opisanie", "description", "name"];
-
-// Превращает одну запись обратной связи в список { n: номер лабы, text: текст }
-function parseEntry(key, v) {
-  if (v == null) return [];
-  if (Array.isArray(v)) return v.flatMap((x) => parseEntry(key, x));
-  if (typeof v === "string") return v.trim() ? [{ n: Number(key) || null, text: v.trim() }] : [];
-  if (typeof v === "object") {
-    const n = Number(v.numberlabs ?? v.lab ?? v.n ?? key) || null;
-    let text = TEXT_KEYS.map((k) => v[k]).find((x) => typeof x === "string" && x.trim());
-    if (!text) {
-      text = Object.entries(v)
-        .filter(([k, x]) => k !== "numberlabs" && typeof x === "string")
-        .map(([, x]) => x)
-        .join(" ");
-    }
-    text = (text || "").trim();
-    return text ? [{ n, text }] : [];
-  }
-  return [];
-}
-
 function parseFeedback(data) {
   const src = data && data.zamechanie;
   if (!src || typeof src !== "object") return [];
-  return Object.entries(src).flatMap(([k, v]) => parseEntry(k, v));
+  return Object.values(src)
+    .map((v) => {
+      const t = Date.parse(v && v.date_prov);
+      return {
+        n: Number(v && v.numberlabs) || null,
+        name: String((v && v.name) || ""),
+        text: String((v && v.context) || "").trim(),
+        date: isNaN(t) ? null : new Date(t).toISOString(),
+      };
+    })
+    .filter((x) => x.text);
 }
 
 module.exports = async (req, res) => {
@@ -68,12 +56,12 @@ module.exports = async (req, res) => {
   }
 
   const byLab = {};
-  remarks.forEach(({ n, text }) => {
-    (byLab[n] = byLab[n] || []).push(text);
+  remarks.forEach(({ text, date, name }) => {
+    (byLab[name] = byLab[name] || []).push({ text, date });
   });
 
   const debts = Object.values(data.dolgi || {})
-    .map((d) => ({ n: d.numberlabs, name: d.name, remarks: byLab[d.numberlabs] || [] }))
+    .map((d) => ({ n: Number(d.numberlabs), name: d.name, remarks: byLab[d.name] || [] }))
     .sort((a, b) => a.n - b.n);
 
   // Замечания к лабам, которых нет в долгах. Пока на странице не показываются, но видны в ответе

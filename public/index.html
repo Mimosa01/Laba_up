@@ -118,6 +118,12 @@ h2{font:900 clamp(26px,5vw,38px)/.95 var(--sans);letter-spacing:-.05em;margin:36
 .desc dt:first-child{margin-top:0}
 .desc dd{margin:0;font-size:15px;line-height:1.55}
 
+.remarks li{white-space:pre-line}
+.remarks li+li{margin-top:10px}
+.remarks strong{color:var(--acid)}
+.when{display:block;margin-top:4px;font:400 11px var(--mono);letter-spacing:.08em;color:#9a9f98}
+#extra{margin-top:14px}
+
 @media(max-width:560px){
   body{padding:12px 12px 64px}
   .sheet{grid-template-columns:1fr 40px;box-shadow:7px 7px 0 var(--ink)}
@@ -183,6 +189,7 @@ h2{font:900 clamp(26px,5vw,38px)/.95 var(--sans);letter-spacing:-.05em;margin:36
         <b>00</b>
         <p>Долгов нет. Всё сдано.</p>
       </div>
+      <div class="remarks" id="extra" hidden></div>
 
       <h2 id="send">Отправка</h2>
       <form id="uploadForm">
@@ -209,6 +216,7 @@ h2{font:900 clamp(26px,5vw,38px)/.95 var(--sans);letter-spacing:-.05em;margin:36
 <script>
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
+
 async function loadDebts(cipher){
   const btn = $("cipherForm").querySelector(".btn");
   $("error").hidden = true;
@@ -220,6 +228,7 @@ async function loadDebts(cipher){
     const data = await r.json();
     const list = data.debts;
     renderDebts(list, data.shifr);
+    renderExtra(data.extra || []);
     const none = list.length === 0;
     $("empty").hidden = !none;
     $("debts").hidden = none;
@@ -237,7 +246,7 @@ function show(s){
   $("stateA").hidden = s !== "A";
   $("stateB").hidden = s !== "B";
   $("change").hidden = s !== "B";
-  $("who").textContent = s === "B" ? $("cipher").value || "ИСП-О-02-25-028" : "Сдача лабораторных";
+  $("who").textContent = s === "B" ? $("cipher").value : "Сдача лабораторных";
   document.querySelectorAll("#demo button").forEach(b => b.classList.toggle("on", b.dataset.s === s));
   if(s === "A"){ select(null); setFile(null); }
 }
@@ -247,6 +256,36 @@ function select(n){
   currentLab = n;
   $("index").textContent = "№ " + (n ? pad(n) : "00");
   $("cSel").textContent = n ? pad(n) : "—";
+}
+
+function fmtDate(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleDateString("ru-RU");
+}
+
+function remarkItem(r, withTitle){
+  const li = document.createElement("li");
+  if(withTitle){
+    const s = document.createElement("strong");
+    s.textContent = "Лаб. " + (r.n ? pad(r.n) : "—") + (r.name ? ". " + r.name : "");
+    li.append(s, document.createElement("br"));
+  }
+  li.append(document.createTextNode(r.text));
+  const dt = fmtDate(r.date);
+  if(dt){ const w = document.createElement("span"); w.className = "when"; w.textContent = dt; li.append(w); }
+  return li;
+}
+
+function renderExtra(list){
+  const box = $("extra");
+  box.textContent = "";
+  box.hidden = list.length === 0;
+  if(!list.length) return;
+  const h = document.createElement("b"); h.textContent = "Замечания к другим работам";
+  const u = document.createElement("ul");
+  list.forEach(r => u.append(remarkItem(r, true)));
+  box.append(h, u);
 }
 
 function renderDebts(list, cipher){
@@ -271,7 +310,7 @@ function renderDebts(list, cipher){
       const box = document.createElement("div"); box.className = "remarks";
       const h = document.createElement("b"); h.textContent = "Замечания преподавателя";
       const u = document.createElement("ul");
-      rem.forEach(t => { const x = document.createElement("li"); x.textContent = t; u.append(x); });
+      rem.forEach(r => u.append(remarkItem(r, false)));
       box.append(h, u);
       li.querySelector(".ph").before(box);
     }
