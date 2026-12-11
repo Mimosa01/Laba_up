@@ -106,6 +106,18 @@ h2{font:900 clamp(26px,5vw,38px)/.95 var(--sans);letter-spacing:-.05em;margin:36
 .drop.over{background:var(--acid)}
 #fnameState.bad{background:var(--ink);color:var(--acid);padding:0 6px}
 
+.ttl{flex-wrap:wrap;gap:6px 10px}
+.flag{padding:3px 8px;background:var(--acid);color:var(--ink);border:1px solid var(--ink);font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.remarks{margin:0 0 14px;padding:12px 14px;background:var(--ink);color:var(--paper)}
+.remarks b{display:block;margin-bottom:6px;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acid)}
+.remarks ul{margin:0;padding-left:18px}
+.remarks li{font-size:14px;line-height:1.5}
+
+.desc{margin:0 0 14px}
+.desc dt{margin:14px 0 4px;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.desc dt:first-child{margin-top:0}
+.desc dd{margin:0;font-size:15px;line-height:1.55}
+
 @media(max-width:560px){
   body{padding:12px 12px 64px}
   .sheet{grid-template-columns:1fr 40px;box-shadow:7px 7px 0 var(--ink)}
@@ -193,6 +205,7 @@ h2{font:900 clamp(26px,5vw,38px)/.95 var(--sans);letter-spacing:-.05em;margin:36
   </aside>
 </main>
 
+<script src="descriptions.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
@@ -245,7 +258,37 @@ function renderDebts(list, cipher){
       '<button class="debt-head" type="button" aria-expanded="false"><span class="num"></span><span class="ttl"></span><span class="chev">+</span></button>' +
       '<div class="debt-body"><p class="ph">Здесь будет описание задания.</p><button class="btn small" type="button"></button></div>';
     li.querySelector(".num").textContent = pad(d.n);
-    li.querySelector(".ttl").textContent = d.name;
+    const ttl = li.querySelector(".ttl");
+    ttl.textContent = d.name;
+
+    const rem = d.remarks || [];
+    if(rem.length){
+      li.classList.add("has-remarks");
+      const f = document.createElement("span");
+      f.className = "flag"; f.textContent = "Замечаний: " + rem.length;
+      ttl.append(f);
+
+      const box = document.createElement("div"); box.className = "remarks";
+      const h = document.createElement("b"); h.textContent = "Замечания преподавателя";
+      const u = document.createElement("ul");
+      rem.forEach(t => { const x = document.createElement("li"); x.textContent = t; u.append(x); });
+      box.append(h, u);
+      li.querySelector(".ph").before(box);
+    }
+
+    const ph = li.querySelector(".ph");
+    const raw = (window.DESCRIPTIONS || {})[d.n];
+    if(raw){
+      const info = typeof raw === "string" ? { steps: raw } : raw;
+      const dl = document.createElement("dl"); dl.className = "desc";
+      [["goal","Цель"],["tasks","Задачи"],["steps","Ход работы"],["shots","Скриншоты"],["report","В отчёт"]].forEach(([k, t]) => {
+        if(!info[k]) return;
+        const dt = document.createElement("dt"); dt.textContent = t;
+        const dd = document.createElement("dd"); dd.textContent = info[k];
+        dl.append(dt, dd);
+      });
+      ph.replaceWith(dl);
+    }
     const b = li.querySelector(".btn");
     b.dataset.n = d.n; b.textContent = "Сдать эту работу →";
     ul.append(li);
