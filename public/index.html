@@ -124,6 +124,23 @@ h2{font:900 clamp(26px,5vw,38px)/.95 var(--sans);letter-spacing:-.05em;margin:36
 .when{display:block;margin-top:4px;font:400 11px var(--mono);letter-spacing:.08em;color:#9a9f98}
 #extra{margin-top:14px}
 
+.msg{text-transform:none;letter-spacing:0;font-size:13px;line-height:1.5;white-space:pre-line}
+
+.report{margin-top:12px;border:1px solid var(--ink);background:var(--paper-2);font-size:14px}
+.report>*{padding:8px 12px;border-top:1px solid var(--line)}
+.report>*:first-child{border-top:0}
+.report .ln{white-space:pre-line;line-height:1.45}
+.report .ln.ok::before{content:"✓ ";font-weight:700}
+.report .ln.bad{background:var(--ink);color:var(--paper)}
+.report .ln.bad::before{content:"✗ ";font-weight:700;color:var(--acid)}
+.report dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:4px 12px}
+.report dt{padding-top:2px;color:var(--muted);font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.report dd{margin:0;font:700 13px var(--mono);overflow-wrap:anywhere}
+.report .fonts b{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.report .fonts span{display:inline-block;margin:6px 6px 0 0;padding:3px 8px;border:1px solid var(--ink);font:700 12px var(--mono)}
+.report .fonts span.no{background:var(--ink);color:var(--acid)}
+@media(max-width:560px){.report dl{grid-template-columns:1fr}}
+
 @media(max-width:560px){
   body{padding:12px 12px 64px}
   .sheet{grid-template-columns:1fr 40px;box-shadow:7px 7px 0 var(--ink)}
@@ -201,6 +218,7 @@ h2{font:900 clamp(26px,5vw,38px)/.95 var(--sans);letter-spacing:-.05em;margin:36
         <div class="fname mono"><span id="fnameText">Имя файла: будет подставлено автоматически</span><span id="fnameState">—</span></div>
         <button class="btn" type="submit">Отправить работу →</button>
         <div class="msg mono" id="sendMsg" hidden></div>
+        <div class="report" id="report" hidden></div>
       </form>
       <div class="foot mono"><span>Не знаешь, как оформить? <a href="help.html">Открыть помощь</a></span></div>
     </div>
@@ -378,9 +396,43 @@ function say(title, text, ok){
   m.append(b, text);
 }
 
+function showReport(items){
+  const box = $("report");
+  box.textContent = "";
+  if(!items || !items.length){ box.hidden = true; return; }
+  items.forEach(it => {
+    const el = document.createElement("div");
+    if(it.t === "props"){
+      const dl = document.createElement("dl");
+      it.rows.forEach(([k, v]) => {
+        const dt = document.createElement("dt"); dt.textContent = k;
+        const dd = document.createElement("dd"); dd.textContent = v;
+        dl.append(dt, dd);
+      });
+      el.append(dl);
+    }else if(it.t === "fonts"){
+      el.className = "fonts";
+      const b = document.createElement("b"); b.textContent = "Шрифты в файле";
+      el.append(b, document.createElement("br"));
+      it.rows.forEach(([name, emb]) => {
+        const s = document.createElement("span");
+        s.textContent = name + (emb === true ? " · встроен" : emb === false ? " · не встроен" : "");
+        if(emb === false) s.className = "no";
+        el.append(s);
+      });
+    }else{
+      el.className = "ln" + (it.s ? " " + it.s : "");
+      el.textContent = it.x;
+    }
+    box.append(el);
+  });
+  box.hidden = false;
+}
+
 function setFile(f){
   const t = $("fnameText"), s = $("fnameState");
   $("sendMsg").hidden = true;
+  showReport(null);
   picked = null;
   s.classList.remove("bad");
   if(!f){ t.textContent = "Имя файла: будет подставлено автоматически"; s.textContent = "—"; return; }
@@ -412,13 +464,20 @@ $("uploadForm").addEventListener("submit", async e => {
     });
     const data = await r.json().catch(() => ({}));
     console.log("upload:", r.status, data);
-    if(!r.ok || !data.ok){ const er = new Error("upload failed"); er.userMsg = data.message; throw er; }
+    if(!r.ok || !data.ok){
+      const er = new Error("upload failed");
+      er.userMsg = [data.message].concat(data.reasons || []).filter(Boolean).join("\n");
+      er.report = data.report;
+      throw er;
+    }
     const name = data.sentAs || picked.name;
     $("fileToUpload").value = ""; setFile(null);
     say("Сдано.", "Файл отправлен: " + name, true);
+    showReport(data.report);
   }catch(err){
     console.error(err);
     say("Не отправилось.", err.userMsg || "Проверь интернет и попробуй ещё раз.");
+    showReport(err.report);
   }finally{
     btn.disabled = false; btn.textContent = "Отправить работу →";
   }
